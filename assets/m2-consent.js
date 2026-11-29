@@ -36,6 +36,7 @@
       ad_user_data: 'granted',
       ad_personalization: 'granted'
     });
+    gtag('js', new Date());
     window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
     var s = document.createElement('script');
     s.async = true;
@@ -44,10 +45,12 @@
   }
 
   // ---- Eventos de lead (ficam na fila do dataLayer; só são enviados se o GTM carregar) ----
+  // GTM-NVDNFCLT é a Tag do Google criada pelo Analytics (G-MVF4W0CDZJ): ela lê
+  // comandos gtag('event', ...), não eventos no formato dataLayer.push({event}).
   function pushLead(source, extra) {
-    var ev = { event: 'generate_lead', lead_source: source };
-    for (var k in extra) ev[k] = extra[k];
-    window.dataLayer.push(ev);
+    var params = { lead_source: source };
+    for (var k in extra) params[k] = extra[k];
+    gtag('event', 'generate_lead', params);
   }
 
   // Cliques em qualquer link do WhatsApp (botão flutuante, "Falar no WhatsApp", rodapé)
