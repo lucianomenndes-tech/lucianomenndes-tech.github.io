@@ -14,3 +14,5 @@
 @media (max-width:1023px){.portfolio-tall:last-child{grid-column:1/-1;justify-self:center;width:calc(50% - .625rem)}}
 @media (min-width:1024px){.portfolio-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media (max-width:639px){.portfolio-tall .font-display.text-lg{font-size:.95rem;line-height:1.2}.portfolio-tall .p-5{padding:.85rem}}
+/* Serviços: card em destaque ocupando a linha inteira (Criação de sites) */
+.service-wide{grid-column:1/-1}
