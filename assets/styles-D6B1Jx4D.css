@@ -16,6 +16,5 @@
 @media (max-width:639px){.portfolio-tall .font-display.text-lg{font-size:.95rem;line-height:1.2}.portfolio-tall .p-5{padding:.85rem}}
 /* Serviços: card em destaque ocupando a linha inteira (Criação de sites) */
 .service-wide{grid-column:1/-1}
-/* Portfólio: case do site da M2 ocupando a linha inteira, com print maior */
-.case-wide{grid-column:1/-1}
-@media (min-width:768px){.case-wide>div:first-child{height:22rem}}
+/* Portfólio: 3 cases na 1ª linha; os 2 cases de site lado a lado na 2ª, com print maior */
+@media (min-width:768px){.cases-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.cases-grid>*{grid-column:span 2}.cases-grid>.case-wide{grid-column:span 3}.case-wide>div:first-child{height:17rem}}
